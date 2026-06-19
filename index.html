@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبتي إيلاف 💖</title>
+    <style>
+        /* إعدادات السكرول الكامل والانتقال السلس بين المحطات */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* المحطة الأولى: نبيتي غامق */
+        .station-one {
+            position: relative; /* عشان نثبت سهم السوايب تحتها بالظبط */
+            width: 100%;
+            min-height: 100vh;
+            background-color: #4A0E17;
+            color: #F5F5DC;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px 80px 20px; /* زيادة الحشو السفلي عشان السهم */
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        /* ✨ حركة التوجيه الاحترافية للسوايب أب ✨ */
+        .swipe-up-indicator {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #E2D2B3;
+            font-size: 1rem;
+            font-weight: bold;
+            opacity: 0.85;
+            animation: bounceSwipe 2s infinite ease-in-out;
+            pointer-events: none; /* عشان ميعطلش اللمس */
+        }
+
+        .swipe-arrows {
+            font-size: 1.4rem;
+            line-height: 0.6;
+        }
+
+        @keyframes bounceSwipe {
+            0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
+            50% { transform: translate(-50%, -10px); opacity: 1; }
+        }
+
+        /* المحطة الثانية: وردي فاتح ناعم */
+        .station-two {
+            width: 100%;
+            height: 100vh;
+            background-color: #FFC0CB;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        /* المحطة الثالثة: لفندر بنفسجي صريح وجميل */
+        .station-three {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #967BB6;
+            color: #3A1E43;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        /* المحطة الرابعة: أحمر رومانسي دافئ وعميق */
+        .station-four {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #5C161D;
+            color: #FFF0F2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        /* نصوص المحطات */
+        .intro-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            max-width: 750px;
+        }
+
+        .story-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            max-width: 800px;
+            font-weight: 500;
+            color: #FFFFFF;
+            padding: 0 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .quiz-title-top {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+            color: #3A1E43;
+            border-bottom: 2px dashed #3A1E43;
+            padding-bottom: 15px;
+        }
+
+        .final-title-top {
+            font-size: 1.35rem;
+            line-height: 1.9;
+            max-width: 750px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 500;
+            color: #FFD700;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+            padding: 0 10px;
+        }
+
+        /* حاوية العداد الزمني */
+        .counter-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .time-box {
+            background-color: #5C131E;
+            border: 1px solid #F5F5DC;
+            border-radius: 12px;
+            padding: 12px 20px;
+            min-width: 80px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .time-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: #E2D2B3;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* كروت الأسئلة */
+        .quiz-card {
+            background-color: #F8F4FC;
+            border: 1px solid #DCDCDC;
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 600px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            text-align: right;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #3A1E43;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #FFFFFF;
+            color: #3A1E43;
+            border: 2px solid #6A4E85;
+            padding: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background-color: #E8DFF5;
+            transform: scale(1.02);
+        }
+
+        .date-input-q1 {
+            padding: 12px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: 2px solid #6A4E85;
+            background-color: #FFFFFF;
+            color: #3A1E43;
+            text-align: center;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .submit-btn-q1 {
+            background-color: #6A4E85;
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn-q1:hover {
+            background-color: #3A1E43;
+        }
+
+        .option-btn.correct {
+            background-color: #D4EDDA !important;
+            color: #155724 !important;
+            border-color: #C3E6CB !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #F8D7DA !important;
+            color: #721C24 !important;
+            border-color: #F5C6CB !important;
+        }
+
+        .feedback-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            min-height: 25px;
+        }
+
+        .quiz-footer-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            max-width: 750px;
+            text-align: center;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #F8F4FC;
+            border-radius: 16px;
+            border: 2px dashed #3A1E43;
+            color: #3A1E43;
+            font-weight: 500;
+        }
+
+        /* الظرف المقفول والبرقية */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            margin: 40px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent 48%, #EAEAEA 50%, transparent 52%),
+                        linear-gradient(225deg, transparent 48%, #EAEAEA 50%, transparent 52%);
+            border-radius: 8px;
+            z-index: 1;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            background-color: #B22222;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 2px dashed #FFD700;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover .envelope-seal {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .telegram-paper {
+            display: none;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            max-width: 700px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            padding: 35px;
+            box-sizing: border-box;
+            text-align: right;
+            border: 3px double #B22222;
+            animation: slideUpOpen 0.6s ease forwards;
+            margin-top: 20px;
+        }
+
+        @keyframes slideUpOpen {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .telegram-header-box {
+            border-bottom: 2px solid #B22222;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        .telegram-field {
+            font-weight: bold;
+            color: #5C161D;
+        }
+
+        .telegram-field-value {
+            font-weight: 500;
+            color: #222222;
+            margin-right: 5px;
+        }
+
+        .telegram-body-content {
+            font-size: 1.25rem;
+            line-height: 2.1;
+            color: #2B2B2B;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .telegram-signature-box {
+            text-align: left;
+            margin-top: 30px;
+            border-top: 1px dashed #D3D3D3;
+            padding-top: 15px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #5C161D;
+            font-weight: bold;
+        }
+
+        .photo-link {
+            color: #8B0000;
+            background-color: #FFFFFF;
+            padding: 4px 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .photo-link:hover {
+            transform: scale(1.1);
+            background-color: #FFF0F5;
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 85%;
+            max-height: 60vh;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            object-fit: contain;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            font-size: 2.5rem;
+            padding: 10px 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s;
+            user-select: none;
+            z-index: 1000;
+        }
+        .nav-btn:hover { background-color: rgba(255, 255, 255, 0.5); }
+        .prev-btn { left: 25px; }
+        .next-btn { right: 25px; }
+
+        .album-caption-style {
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-weight: bold;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 10px;
+        }
+
+        @media (max-width: 600px) {
+            .intro-text { font-size: 1.1rem; line-height: 1.7; }
+            .story-text { font-size: 1.15rem; line-height: 1.8; }
+            .time-box { padding: 8px 12px; min-width: 60px; }
+            .time-number { font-size: 1.6rem; }
+            .modal-content { max-width: 95%; max-height: 55vh; }
+            .nav-btn { font-size: 1.6rem; padding: 6px 12px; }
+            .prev-btn { left: 10px; }
+            .next-btn { right: 10px; }
+            .album-caption-style { font-size: 1rem; }
+            .quiz-title-top { font-size: 1.15rem; }
+            .question-text { font-size: 1.1rem; }
+            .option-btn { font-size: 0.95rem; padding: 10px; }
+            .quiz-footer-text { font-size: 1.1rem; line-height: 1.7; }
+            .final-title-top { font-size: 1.1rem; line-height: 1.7; }
+            .telegram-body-content { font-size: 1.1rem; line-height: 1.9; }
+            .envelope-wrapper { width: 280px; height: 175px; }
+            .envelope-seal { width: 65px; height: 65px; font-size: 0.95rem; }
+            .swipe-up-indicator { font-size: 0.9rem; bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌟 المحطة الأولى + سهم السوايب أب 🌟 -->
+    <section class="station-one">
+        <div class="intro-text">
+            الوفتي عاملة اي يارب تكوني كويسة انهاردة و احسن لما قريت عن العلاج اللي بتاخديه و التعب اللي عندك عرفت انه بياثر علي الحاله النفسيه و محتاجه لدعم نفسي و حب و اهتمام و حنيه و انتي عارفه الحاجات دي عند لولي لالوفه اطنان متشاله و دي فرصتي بقا ادلعك حتي لو بعيده عني و مش عارف اشوفك بس هحاول ابسطك و افرحك و نلعب مع بعض شوية دلوقتي العداد اللي تحت ده من اول مره شوفنا فيها بعض لحد دلوقتي تقدري تقولي بقا احنا شوفنا بعض اول يوم امتي بالظبط 🤔
+        </div>
+        <div class="counter-container">
+            <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-label">ثانية</span></div>
+            <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-label">دقيقة</span></div>
+            <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-label">ساعة</span></div>
+            <div class="time-box"><span class="time-number" id="days">00</span><span class="time-label">يوم</span></div>
+        </div>
+        <div style="background-color: #5C131E; border: 2px dashed #E2D2B3; padding: 25px; border-radius: 15px; max-width: 500px; width: 100%; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.4); margin-bottom: 20px;">
+            <p>اكتبي تاريخ أول يوم شوفنا فيه بعض هنا: 👇</p>
+            <input type="date" id="user-date" style="padding: 12px; font-size: 1.1rem; border-radius: 8px; border: 1px solid #F5F5DC; background-color: #4A0E17; color: #F5F5DC; text-align: center; outline: none; width: 80%; margin-bottom: 15px;">
+            <br>
+            <button class="submit-btn" onclick="checkDate()" style="background-color: #F5F5DC; color: #4A0E17; border: none; padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer;">تأكيد التاريخ</button>
+            <div class="result-message" id="result-msg"></div>
+        </div>
+
+        <!-- 🏹 مؤشر السوايب أب الاحترافي في نهاية الصفحة الأولى 🏹 -->
+        <div class="swipe-up-indicator">
+            <div class="swipe-arrows"> can </div>
+            <span>اسحبي لأعلى يا أميرتي 💖</span>
+            <div class="swipe-arrows"> ︽ </div>
+        </div>
+    </section>
+
+
+    <!-- 🌟 المحطة الثانية 🌟 -->
+    <section class="station-two">
+        <div class="story-text">
+            بصراحه انا زعلان شوية يعني اه انتي تعبانة و كده بس برضو المفروض تهتمي بيا شوية و تعرفي انا 
+            <span class="photo-link" onclick="openAlbum(0)">(بحب اي اكتر حاجة يعني)</span> 
+            و تشوفيها عشان لما اقابلك تبقي عاملة حسابك انا بحب اي و بحب اشوف اي و نفسي في اي و كده يعني شوية اهتمام بقا بالحاجة اللي بحبها 
+            <br><br>
+            لو عايزة تعرفي انا بحب اي اكتر حاجة ممكن تدوسي علي الكلمه المميزة دي و هتعرفي بقا 
+        </div>
+    </section>
+
+
+    <!-- 🌟 المحطة الثالثة 🌟 -->
+    <section class="station-three">
+        <div class="quiz-title-top">
+            خلصنا الكلام الحلو تعالي نلعب بقا شوية مع بعض و نفك كده جاهزة يلا و اه الاسئلة كلها عني عشان انا نرجسي و عشان اعرف انتي بتحبيني قد اي برضو 😉
+        </div>
+
+        <!-- السؤال الأول -->
+        <div class="quiz-card">
+            <div class="question-text">1ـ عيد ميلادي يوم كام ؟</div>
+            <p style="font-size: 0.95rem; color: #555; margin-top: -5px; margin-bottom: 12px;">اكتبي تاريخ ميلادي بالملّي هنا: 👇</p>
+            <input type="date" id="q1-birthday-date" class="date-input-q1">
+            <button class="submit-btn-q1" onclick="checkBirthdayQ1()">تأكيد تاريخ الميلاد</button>
+            <div class="feedback-text" id="feedback-1"></div>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="quiz-card">
+            <div class="question-text">2ـ انا بشجع نادي اي 🤔</div>
+            <div class="options-container">
+                <button class="option-btn" onclick="answerQ(2, false, this)">الأهلي</button>
+                <button class="option-btn" onclick="answerQ(2, true, this)">الزمالك</button>
+            </div>
+            <div class="feedback-text" id="feedback-2"></div>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="quiz-card">
+            <div class="question-text">3ـ صاحب القهوة اللي بقعد عليها اسمه اي ؟</div>
+            <div class="options-container">
+                <button class="option-btn" onclick="answerQ(3, false, this)">ابو محمد</button>
+                <button class="option-btn" onclick="answerQ(3, true, this)">ابو زياد</button>
+                <button class="option-btn" onclick="answerQ(3, false, this)">ابو ايه</button>
+                <button class="option-btn" onclick="answerQ(3, false, this)">ابو خالد</button>
+            </div>
+            <div class="feedback-text" id="feedback-3"></div>
+        </div>
+
+        <!-- السؤال الرابع -->
+        <div class="quiz-card">
+            <div class="question-text">4ـ اي اكتر مكان نفسي اروحه قريب ؟</div>
+            <div class="options-container">
+                <button class="option-btn" onclick="answerQ(4, false, this)">سينما الزمالك 🤣</button>
+                <button class="option-btn" onclick="answerQ(4, false, this)">sky Egypt</button>
+                <button class="option-btn" onclick="answerQ(4, true, this)">حديقة الحيوان</button>
+                <button class="option-btn" onclick="answerQ(4, false, this)">مول العرب</button>
+            </div>
+            <div class="feedback-text" id="feedback-4"></div>
+        </div>
+
+        <!-- السؤال الخامس -->
+        <div class="quiz-card">
+            <div class="question-text">5ـ اي اكتر حاجة حلوة بحب اكلها ؟</div>
+            <div class="options-container">
+                <button class="option-btn" onclick="answerSpecialCandy(this)">كريم بورليه</button>
+                <button class="option-btn" onclick="answerSpecialCandy(this)">سينابون</button>
+                <button class="option-btn" onclick="answerSpecialCandy(this)">تراميسو</button>
+                <button class="option-btn" onclick="answerSpecialCandy(this)">ام علي</button>
+            </div>
+            <div class="feedback-text" id="feedback-5"></div>
+        </div>
+
+        <!-- السؤال السادس -->
+        <div class="quiz-card">
+            <div class="question-text">6ـ اي اكتر حاجة انا بحبها في الدنيا كلها ؟</div>
+            <div class="options-container">
+                <button class="option-btn" onclick="answerQ(6, true, this)">ايلاف محمد نجيب</button>
+                <button class="option-btn" onclick="answerQ(6, true, this)">الوفه</button>
+                <button class="option-btn" onclick="answerQ(6, true, this)">الوفتي</button>
+                <button class="option-btn" onclick="answerQ(6, true, this)">لوفي</button>
+            </div>
+            <div class="feedback-text" id="feedback-6"></div>
+        </div>
+
+        <div class="quiz-footer-text">
+            حلوة الاسئلة جايب حاجات في مستواكي اهو سهلة و حلوة و اوعي تغشي يارب تكوني مذاكرة كويس و حافظاني و النتيجة هتطلع بكره و لو قفلتي في الامتحان ده هجبلك الهديه اللي تطلبيها انتي اي كانت اي اتفقنا 😉
+            <br><br>
+            <strong style="color: #3A1E43; font-size: 1.4rem;">اقلبي بقا عشان نخش في اللي بعده عشان عايزك في كلمتين مهمين اوي اوي.. ❤️</strong>
+        </div>
+    </section>
+
+
+    <!-- 🌟 المحطة الرابعة والأخيرة 🌟 -->
+    <section class="station-four">
+        <div class="final-title-top">
+            اللي موجود جوا الرسالة دي مش مكتوب بقلم و لا بايدي ولا بعقلي حتي لا قلبي اللي جواه الكلام ده عايزك تسمعيه و تعرفيه كويس يمكن تبقي حاجة حلوة في يومك ❤️
+        </div>
+
+        <div class="envelope-wrapper" id="myEnvelope" onclick="openLetterTelegram()">
+            <div class="envelope-seal">الوفه</div>
+        </div>
+
+        <div class="telegram-paper" id="myTelegram">
+            <div class="telegram-header-box">
+                <div><span class="telegram-field">المرسل:</span><span class="telegram-field-value">علي حمدي احمد</span></div>
+                <div><span class="telegram-field">المرسل إليه:</span><span class="telegram-field-value">الوفه بنت زكية</span></div>
+                <div><span class="telegram-field">العنوان:</span><span class="telegram-field-value">قلب علي و عقله و روحه</span></div>
+            </div>
+            
+            <div class="telegram-body-content">
+                انا عمري في حياتي مكنت اعرف ان ممكن حد يخش حياتي يشقلبها كده او يشغل تفكيري بالطريقة دي يعني هو مضايق انا مضايق هو زعلان انا زعلان هو تعبان انا تعبان هو مبسوط انا مبسوط عشان كده بقولك الكلام اللي جوا قلبي دلوقتي عشان انا ابقي حاجة حلوة في يومك او الهبل اللي انا عامله ده تبقي حاجة حلوة حصلت ليكي و رغم كل ده حاسس انه مش كفاية عليكي و قليل اوي و نفسي بجد اشيلك فوق الارض و اعملك اللي نفسك فيه كله انا حبيت في حياتي حاجة واحده بس هي انتي و بقولك الكلام ده و مش مستني ردود والله ولا مستني مقابل انا بحاول ابين قد اي انا بحبك و خايف عليكي و مستعد اعمل اي حاجة عشان بس ابسطك عشان انتي كل املي و حياتي في الدنيا دي انا مليش غيرك و هيفضل مليش غيرك انتي كل حاجة في الدنيا بالنسبالي و يارب يكون احساس متبادل نفسي اشوفك و اخدك في حضني و تقولي علي كل اللي مضايقك و انا اصلحه نفسي اسندك و ابقي امان ليكي نفسي ابسطك و افرحك نفسي اعيشك احلي عيشة في الدنيا نفسي فيك بس من الدنيا دي مش عايز حاجة تاني مجرد نظرة في عنيكي ضحكه من وشك بوسه منك او حتي امسك ايدك و اعدي الشارع كل ده حاجات بتخليني اسعد و احسن انسان في الكون طول مانتي معايا ربنا يخليكي ليا و ميحرمنيش منك ابدا يا كل عمري و حبي الاول و الاخير
+            </div>
+
+            <div class="telegram-signature-box">
+                من علي الي قلب و روحه و عقله اللي مؤمنين ان ايلاف هي اهم و احلي و اجمل حاجة حصلت في حياته كلها بحبك....
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🖼️ نافذة الألبوم المنبثقة 🖼️ -->
+    <div id="albumModal" class="image-modal">
+        <span class="close-btn" onclick="closeAlbum()">&times;</span>
+        <button class="nav-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="nav-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+        <div style="text-align: center; max-width: 90%;">
+            <img class="modal-content" id="album-img" src="" alt="ذكرياتنا">
+            <div id="album-caption" class="album-caption-style"></div>
+        </div>
+    </div>
+
+
+    <script>
+        // ================= كود العداد الزمني =================
+        function updateCounter() {
+            const startDate = new Date("2025-10-05T10:00:00"); 
+            const now = new Date();
+            let diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff -= days * (1000 * 60 * 60 * 24);
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            diff -= hours * (1000 * 60 * 60);
+            const minutes = Math.floor(diff / (1000 * 60));
+            diff -= minutes * (1000 * 60);
+            const seconds = Math.floor(diff / 1000);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        function checkDate() {
+            const inputDate = document.getElementById("user-date").value;
+            const resultMsg = document.getElementById("result-msg");
+            if (inputDate === "2025-10-05") {
+                resultMsg.style.color = "#4BB543";
+                resultMsg.innerHTML = "كنت فاكر اني لوحدي اللي حافظ التاريخ بس طلعتي شطورة و تاخدي بوسة كمان 😘";
+            } else if (inputDate === "") {
+                resultMsg.style.color = "#FFCC00";
+                resultMsg.innerHTML = "اممم، شكلك نسيتي تكتبي التاريخ! اختاري تاريخ وجربي 😉";
+            } else {
+                resultMsg.style.color = "#FF3333";
+                resultMsg.innerHTML = "كنت عارف انك هتجبيها غلط كده كده بس عادي نعديها و متخيبيش ظني في اللي جاي بقا";
+            }
+        }
+
+        // ================= كود الألبوم =================
+        const myAlbum = [
+            { src: "1000044372.jpg", caption: "الوفتي الصغننه ابيض قلب و انضف روح و احن حد في الدنيا اللي لو حد قرب جنبك ممكن تاكله عادي 💜" },
+            { src: "1000100097.jpg", caption: "دي الوفه الديفا بقا جامده اوي و شخصيه جدا و تدوس علي اي حد يقرب لها و ممكن تعمل اي حاجة عشان ترضي نفسها و دي كمان بموت فيها و بحبها 👑" },
+            { src: "1000063008.jpg", caption: "دي ايلاف بتاعت الشغل او مني علي حسب يعني شطورة جدا و احسن واحده في شغلها و تمشي الناس كلها علي دماغها و تكسب و نفسي اشوفها انجح واحده في الدنيا كلها 💼✨" },
+            { src: "1000090146.jpg", caption: "دي بقا لوفي الدلوعه احلي و اجمل واحده فيهم بحس انها طفلة عيلة كده معايا مش فارق معاها الدنيا و الناس اهم حاجة تكون مبسوطة و اختارت الصورة دي تحديدا عشان قبلها و بعدها كان احلي يومين دلع عيشتهم في حياتي 🥰❤️" },
+            { src: "1000061255.jpg", caption: "و دي بقا ايلاف اللي فيها كل ده و دي حبيبتي و روح قلبي و عمري كله بين ايديها و روحي كله فيها 💖💍" }
+        ];
+
+        let currentSlideIndex = 0;
+        function openAlbum(index) {
+            currentSlideIndex = index;
+            document.getElementById("albumModal").style.display = "flex";
+            updateSlide();
+        }
+        function closeAlbum() {
+            document.getElementById("albumModal").style.display = "none";
+        }
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex >= myAlbum.length) { currentSlideIndex = 0; }
+            if (currentSlideIndex < 0) { currentSlideIndex = myAlbum.length - 1; }
+            updateSlide();
+        }
+        function updateSlide() {
+            const albumImg = document.getElementById("album-img");
+            const albumCaption = document.getElementById("album-caption");
+            albumImg.src = myAlbum[currentSlideIndex].src;
+            albumCaption.textContent = myAlbum[currentSlideIndex].caption;
+        }
+
+        // ================= كود الأسئلة =================
+        function checkBirthdayQ1() {
+            const inputDate = document.getElementById("q1-birthday-date").value;
+            const feedback = document.getElementById("feedback-1");
+            
+            if (inputDate === "2003-08-14") {
+                feedback.style.color = "#155724";
+                feedback.innerHTML = "شطورة خدي بوسة 😘";
+            } else if (inputDate === "") {
+                feedback.style.color = "#856404";
+                feedback.innerHTML = "اممم، شكلك نسيتي تكتبي التاريخ! اختاري تاريخ وجربي 😉";
+            } else {
+                feedback.style.color = "#721C24";
+                feedback.innerHTML = "قطعتي قلبي و خذلتيني 💔";
+            }
+        }
+
+        function answerQ(qNum, isCorrect, btnElement) {
+            const parentCard = btnElement.closest('.quiz-card');
+            const buttons = parentCard.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('correct', 'wrong');
+            });
+
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                feedback.style.color = "#155724";
+                feedback.innerHTML = "شطورة خدي بوسة 😘";
+            } else {
+                btnElement.classList.add('wrong');
+                feedback.style.color = "#721C24";
+                feedback.innerHTML = "قطعتي قلبي و خذلتيني 💔";
+            }
+        }
+
+        function answerSpecialCandy(btnElement) {
+            const parentCard = btnElement.closest('.quiz-card');
+            const buttons = parentCard.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('correct', 'wrong');
+            });
+
+            btnElement.classList.add('wrong');
+            const feedback = document.getElementById('feedback-5');
+            feedback.style.color = "#3A1E43";
+            feedback.innerHTML = "غلط يقلبي عايز اكل الحلو اللي ماسك التلفون ده 😋💖";
+        }
+
+        // ================= كود فتح البرقية =================
+        function openLetterTelegram() {
+            document.getElementById("myEnvelope").style.display = "none";
+            document.getElementById("myTelegram").style.display = "block";
+            
+            setTimeout(() => {
+                document.getElementById("myTelegram").scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
